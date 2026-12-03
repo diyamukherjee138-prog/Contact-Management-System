@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Management System</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1c2430;--muted:#5b6678;--line:#e2e7f0;--accent:#2563eb;--danger:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141c;--card:#18202b;--text:#e8edf5;--muted:#9aa6b8;--line:#2a3544;--accent:#5b8cff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141c;--card:#18202b;--text:#e8edf5;--muted:#9aa6b8;--line:#2a3544;--accent:#5b8cff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.55}
+main{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+header{text-align:center;padding:24px 0 8px}
+h1{font-size:2rem;margin:0 0 6px}
+h2{font-size:1.25rem;margin:36px 0 12px}
+.sub{color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 8px;font-size:1.05rem;color:var(--accent)}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-weight:600;margin-top:14px}
+.flow span.a{color:var(--muted)}
+form{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px}
+input,button{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+button{background:var(--accent);color:#fff;border:0;cursor:pointer}
+button.del{background:var(--danger);padding:5px 10px}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.search{width:100%;margin:12px 0}
+.msg{min-height:1.3em;color:var(--danger);margin:6px 0 0;font-size:.9rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:.93rem}
+pre{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;white-space:pre}
+.note{color:var(--muted);font-size:.85rem;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+@media (max-width:600px){form{grid-template-columns:1fr}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Contact Management System</h1>
+  <p class="sub">A three-layer application built with C, a Binary Search Tree and binary file storage</p>
+  <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Vanilla JavaScript</span><span class="chip">C</span><span class="chip">Binary Search Tree</span><span class="chip">.dat file storage</span></div>
+</header>
+
+<h2>System design</h2>
+<div class="grid">
+  <div class="card"><h3>1. Frontend layer</h3><ul><li>HTML5 for the structure</li><li>CSS3 for styling and layout</li><li>Vanilla JavaScript handles user actions and talks to the backend</li><li>Responsive on all screen sizes</li></ul></div>
+  <div class="card"><h3>2. Backend layer</h3><ul><li>Core logic written in C</li><li>Lightweight HTTP server connects frontend and backend</li><li>Insert, search and delete all run on a Binary Search Tree</li></ul></div>
+  <div class="card"><h3>3. Storage layer</h3><ul><li>Contacts saved permanently in binary .dat files</li><li>Uses fopen(), fread(), fwrite(), fclose()</li><li>On startup, records are loaded to rebuild the BST</li></ul></div>
+</div>
+<div class="flow"><span>Browser</span><span class="a">→</span><span>HTTP server</span><span class="a">→</span><span>BST in C</span><span class="a">→</span><span>.dat file</span></div>
+
+<h2>Live demo</h2>
+<div class="card">
+  <form id="form">
+    <input id="name" placeholder="Name *" maxlength="63" required>
+    <input id="phone" placeholder="Phone *" maxlength="23" required>
+    <input id="email" type="email" placeholder="Email" maxlength="63">
+    <button type="submit">Add</button>
+  </form>
+  <p class="msg" id="msg"></p>
+  <input id="search" class="search" placeholder="Search by name, phone or email">
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+  <p class="note">This demo runs the same BST logic (insert, search, delete, in-order listing) in your browser and keeps contacts on this device. The full C backend is in the project files.</p>
+</div>
+
+<h2>BST structure right now</h2>
+<div class="card">
+  <div class="scroll"><pre id="tree"></pre></div>
+  <p class="note">Contacts are keyed by name (case-insensitive). Listing is an in-order walk, so results always come out sorted.</p>
+  <button class="ghost" id="sample" type="button">Load sample contacts</button>
+</div>
+
+<footer>Engineering project · Budge Budge Institute of Technology</footer>
+</main>
+<script>
+class Node{constructor(c){this.c=c;this.l=null;this.r=null}}
+let root=null;
+const K='cms-contacts';
+const cmp=(a,b)=>a.toLowerCase()<b.toLowerCase()?-1:a.toLowerCase()>b.toLowerCase()?1:0;
+function insert(n,c){if(!n)return new Node(c);const d=cmp(c.name,n.c.name);if(d<0)n.l=insert(n.l,c);else if(d>0)n.r=insert(n.r,c);else throw new Error('Contact already exists');return n}
+function minNode(n){while(n.l)n=n.l;return n}
+function del(n,name){if(!n)return null;const d=cmp(name,n.c.name);if(d<0)n.l=del(n.l,name);else if(d>0)n.r=del(n.r,name);else{if(!n.l)return n.r;if(!n.r)return n.l;const s=minNode(n.r);n.c=s.c;n.r=del(n.r,s.c.name)}return n}
+function inorder(n,out=[]){if(n){inorder(n.l,out);out.push(n.c);inorder(n.r,out)}return out}
+function pre(n,out=[]){if(n){out.push(n.c);pre(n.l,out);pre(n.r,out)}return out}
+function save(){try{localStorage.setItem(K,JSON.stringify(pre(root)))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(K)||'[]');d.forEach(c=>{root=insert(root,c)})}catch(e){}}
+function treeText(n,prefix='',label=''){if(!n)return'';let s=prefix+label+n.c.name+'\n';const kids=[['L: ',n.l],['R: ',n.r]].filter(k=>k[1]);kids.forEach(k=>{s+=treeText(k[1],prefix+'    ',k[0])});return s}
+const $=id=>document.getElementById(id);
+function render(){
+  const q=$('search').value.toLowerCase(),tb=$('list');tb.innerHTML='';
+  const rows=inorder(root).filter(c=>[c.name,c.phone,c.email].some(v=>(v||'').toLowerCase().includes(q)));
+  if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='No contacts found';tr.appendChild(td);tb.appendChild(tr)}
+  rows.forEach(c=>{const tr=document.createElement('tr');['name','phone','email'].forEach(k=>{const td=document.createElement('td');td.textContent=c[k]||'';tr.appendChild(td)});
+    const td=document.createElement('td'),b=document.createElement('button');b.className='del';b.textContent='Delete';b.onclick=()=>{root=del(root,c.name);save();render()};td.appendChild(b);tr.appendChild(td);tb.appendChild(tr)});
+  $('tree').textContent=root?treeText(root,'','Root: '):'(empty tree)';
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const c={name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim()};
+  try{root=insert(root,c);save();$('msg').textContent='';e.target.reset()}catch(err){$('msg').textContent=err.message}
+  render()});
+$('search').addEventListener('input',render);
+$('sample').onclick=()=>{[['Mohan Das','9830012345','mohan@mail.com'],['Anita Roy','9831123456','anita@mail.com'],['Sourav Ghosh','9832234567',''],['Diya Mukherjee','9833345678',''],['Saniya Khatun','9834456789','']].forEach(c=>{try{root=insert(root,{name:c[0],phone:c[1],email:c[2]})}catch(e){}});save();render()};
+load();render();
+</script>
+</body>
+</html>
